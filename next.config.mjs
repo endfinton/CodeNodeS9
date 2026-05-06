@@ -2,6 +2,8 @@
 const nextConfig = {
   basePath: '/portfolio',
   trailingSlash: true,
+  skipProxyUrlNormalize: true,
+  skipTrailingSlashRedirect: true,
   images: {
     unoptimized: true,
   },

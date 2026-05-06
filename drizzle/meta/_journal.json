@@ -8,6 +8,13 @@
       "when": 1777480190545,
       "tag": "0000_smart_harpoon",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1778084467595,
+      "tag": "0001_silent_thunderball",
+      "breakpoints": true
     }
   ]
 }

@@ -5,6 +5,6 @@ export default defineConfig({
   out: './drizzle',
   dialect: 'sqlite',
   dbCredentials: {
-    url: 'codenode.db',
+    url: process.env.PORTFOLIO_DB_PATH || 'codenode.db',
   },
 });

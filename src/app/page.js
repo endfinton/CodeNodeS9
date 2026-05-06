@@ -1,12 +1,26 @@
 import Link from 'next/link'
+import { headers } from "next/headers";
+import { auth, ensureAuthSetup } from "@/lib/auth";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  await ensureAuthSetup();
+
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+  const userName = session?.user?.name || "INVITADO";
+
   return (
     <main className="container">
       <div className="bg-gradient"></div>
 
       <section className="hero">
         <div className="fade-in delay-1">
+          <p style={{ color: 'var(--muted)', fontSize: '1.1rem', marginBottom: '1rem' }}>
+            Hola <span className="highlight">{userName}</span>!
+          </p>
           <span className="badge">Disponible para nuevos proyectos</span>
         </div>
 
@@ -19,9 +33,16 @@ export default function Home() {
           Apasionado por crear experiencias digitales modernas, eficientes y visualmente impactantes.
         </p>
 
-        <div className="fade-in delay-3">
-          <Link href="/proyectos">
-            <button className="cta-button">Ver mi trabajo</button>
+        <div className="fade-in delay-3" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+          <Link href="/proyectos" className="cta-button">
+            Mis Proyectos
+          </Link>
+          <Link href="/dashboard" className="cta-button" style={{
+            background: 'var(--glass)',
+            color: 'var(--foreground)',
+            border: '1px solid var(--glass-border)'
+          }}>
+            Dashboard
           </Link>
         </div>
       </section>
